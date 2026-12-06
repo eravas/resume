@@ -19,7 +19,7 @@ basics:
   name: Harsh Patel
   headline: Embedded systems engineer, schematic to firmware
   location: Canada
-  work_authorization: Open to roles in Canada and the USA;
+  work_authorization: Open to roles in Canada and the USA
   contact:
     - id: email
       kind: email
@@ -53,27 +53,51 @@ skills:
   - id: languages
     label: Languages
     items:
-      - Python
+      - C (ISO C11)
       - C++
-      - C
-  - id: robotics-embedded
-    label: Robotics/Embedded
+      - Python
+      - { name: VHDL, tags: [hardware, embedded] }
+      - { name: QML, tags: [software] }
+      - { name: Bash, tags: [software, embedded] }
+
+  - id: embedded-firmware
+    label: Embedded & Firmware
+    items:
+      - { name: Bare-metal C, tags: [embedded, firmware] }
+      - { name: ARM Cortex-M33 (RP2350/RP2354), tags: [embedded, firmware, hardware] }
+      - { name: Pico SDK, tags: [embedded, firmware] }
+      - { name: SPI / I2C / UART, tags: [embedded, firmware, hardware] }
+      - { name: USB MSC (TinyUSB), tags: [embedded, firmware] }
+      - { name: FatFs (exFAT), tags: [embedded, firmware] }
+      - { name: SWD Debugging (Debug Probe), tags: [embedded, firmware, hardware] }
+      - Raspberry Pi
+
+  - id: hardware-pcb
+    label: Hardware & PCB
+    items:
+      - { name: KiCad (4-layer PCB & Schematic), tags: [embedded, hardware] }
+      - { name: Fusion 360, tags: [hardware] }
+      - { name: OrCAD PSpice, tags: [hardware] }
+      - { name: E-Paper & Memory LCD Interfacing, tags: [hardware, embedded] }
+      - { name: Hardware Bring-up & Soldering, tags: [hardware, embedded] }
+
+  - id: robotics
+    label: Robotics
     items:
       - { name: ROS 2, tags: [robotics] }
       - { name: Nav2, tags: [robotics] }
-      - Raspberry Pi
-      - NVIDIA Jetson
+      - { name: NVIDIA Jetson Orin, tags: [robotics, embedded] }
       - { name: LiDAR, tags: [robotics] }
-  - id: tools
-    label: Tools
+
+  - id: tools-systems
+    label: Systems & Tools
     items:
-      - Linux
+      - Linux (Arch, systemd)
       - Git
       - SQLite
+      - { name: Qt6 / Quickshell, tags: [software] }
       - { name: Firebase, tags: [software] }
-      - { name: KiCad, tags: [embedded, hardware] }
-      - { name: Fusion 360, tags: [hardware] }
-      - { name: OrCAD PSpice, tags: [hardware] }
+      - { name: Network & Proxy Administration, tags: [cyber] }
 
 certifications:
   - id: isc2-cc
@@ -86,8 +110,9 @@ projects:
   - id: tome
     name: Tome
     summary: >-
-      Open-source handheld e-reader and music player: custom hardware (Tome)
-      and bare-metal C firmware (Tavernkeep) for the RP2350.
+      Open-source dual-screen handheld e-reader and music player: custom
+      hardware (Tome) and zero-heap bare-metal C11 firmware (Tavernkeep) for
+      the RP2354B.
     role: Solo — hardware & firmware
     start: "2025-12"
     end: present
@@ -100,27 +125,54 @@ projects:
     highlights:
       - id: tome-hw
         text: >-
-          Designing the hardware around an RP2354B, with two 5.76" e-paper
-          panels side by side as a book spread and an outward-facing Memory
-          LCD; revision F moves to a 4-layer PCB with external PSRAM and
-          tool-free, swappable encoder modules.
+          Designing custom hardware around an RP2354B (ARM Cortex-M33) driving
+          two 5.76" e-paper panels as a book spread and an outward-facing Memory
+          LCD; revision F transitions to a 4-layer KiCad PCB with external PSRAM
+          and tool-free, swappable encoder modules.
         tags: [hardware]
       - id: tome-sd
         text: >-
-          Wrote a low-level SPI SD card driver in C with the pico SDK and no 
-          other external libraries: initialization, single- and multi-block read/write,
-          CRC checking, and hot-removal handling through a single teardown path.
+          Wrote a bare-metal SPI SD card driver in C using only the Pico SDK:
+          initialization, single- and multi-block read/write, CRC7/CRC16
+          validation, and hot-removal recovery through a single teardown path.
+        tags: [embedded, firmware]
       - id: tome-storage
         text: >-
-          Built the storage stack on a block-device abstraction, with a
-          storage controller that hands the card between FatFs and TinyUSB so
-          the reader doubles as a USB mass-storage drive.
+          Built a block-device storage controller that arbitrates SD card
+          ownership between FatFs (exFAT) and TinyUSB, letting the device
+          switch cleanly between standalone reading and USB Mass Storage mode
+          with zero disk-cache files.
+        tags: [embedded, firmware]
       - id: tome-bartap
         text: >-
-          Architected Bartap, an allocation-free EPUB parsing library in which
-          every output (containers, style changes, paragraphs, images) is a
-          record in one common format, parsed by a single reader.
-        tags: [software, embedded]
+          Architected Bartap, a zero-allocation ISO C11 pull-based EPUB parser
+          combining a custom ZIP reader, dual-mode DEFLATE inflater, and lenient
+          XML tokenizer that emits containers, style shifts, paragraphs, and
+          images as a unified record stream.
+        tags: [software, embedded, firmware]
+
+  - id: wayland-shell
+    name: Custom Qt6/QML Wayland Desktop Shell
+    summary: >-
+      Modular Linux desktop shell built with Quickshell (Qt6/QML) on Arch Linux
+      with externalized system services for compositor portability.
+    role: Solo
+    start: "2026-12"
+    end: present
+    tags: [software]
+    draft: false
+    highlights:
+      - id: shell-arch
+        text: >-
+          Built a custom Qt6/QML desktop shell on Quickshell, decoupling UI
+          chrome from external system utilities (pcmanfm-qt, lxqt-policykit,
+          swaync, and a Waybar fallback) to keep components lightweight and
+          independently replaceable.
+      - id: shell-compositor
+        text: >-
+          Isolated compositor-specific IPC and status hooks to support
+          migrating cleanly across Wayland compositors (Hyprland to MangoWM)
+          while maintaining consistent Qt6 theming across desktop apps.
 
   - id: av-capstone
     name: Autonomous Vehicle Capstone Project
@@ -131,13 +183,14 @@ projects:
     highlights:
       - id: av-nav-stack
         text: >-
-          Deployed a ROS 2 and Nav2 navigation stack on an NVIDIA Jetson Orin
-          connected to a spinning LiDAR sensor mounted on a four-wheel electric
-          vehicle.
+          Deployed a ROS 2 and Nav2 autonomous navigation stack on an NVIDIA
+          Jetson Orin interfaced with a spinning LiDAR mounted on a four-wheel
+          electric vehicle.
       - id: av-costmaps
         text: >-
-          Generated costmaps from live LiDAR data and used Nav2 to plan paths
-          from the vehicle's current position to specified target poses.
+          Generated real-time costmaps from live LiDAR point clouds and tuned
+          Nav2 path planning from the vehicle's current localization pose to
+          target goals.
 
   - id: smart-lock
     name: Access Management System
@@ -148,19 +201,19 @@ projects:
     highlights:
       - id: lock-lead
         text: >-
-          Led a team developing an NFC-based access-control system across
-          multiple Raspberry Pis, coordinating development and system
-          integration.
+          Led a team building a distributed NFC access-control system across
+          multiple Raspberry Pi nodes, owning task breakdown and hardware-to-
+          software integration.
         tags: [leadership]
       - id: lock-controller
         text: >-
-          Developed the Python central controller and SQLite database used to
-          associate NFC user IDs with authorized locations and validate access
-          requests.
+          Developed the Python central controller and SQLite schema mapping
+          NFC user IDs to authorized zones and validating access requests in
+          real time.
       - id: lock-firebase
         text: >-
-          Configured Firebase and worked with the team to pass access requests
-          and authorization results between Raspberry Pi nodes.
+          Configured Firebase messaging to synchronize access requests and
+          authorization decisions between distributed Raspberry Pi readers.
 
   - id: snow-rover
     name: Autonomous Snow-Clearing Rover
@@ -171,15 +224,34 @@ projects:
     highlights:
       - id: rover-obstacles
         text: >-
-          Used Python with infrared and ultrasonic sensors to implement obstacle
-          detection and avoidance for an autonomous rover.
+          Implemented Python obstacle detection and avoidance routines fusing
+          infrared and ultrasonic distance sensors for autonomous operation.
       - id: rover-nav
         text: >-
-          Worked with the team on navigation logic that used rotary encoder
-          feedback to move through a bounded area while avoiding obstacles and
-          clearing targets.
+          Developed closed-loop navigation logic using rotary encoder feedback
+          to sweep a bounded area while routing around obstacles and clearing
+          targets.
 
 experience:
+  - id: solutions-enterprise-netsec
+    organization: Solutions Enterprise Private Limited
+    # location: City, India  # uncomment if your schema requires a location field
+    title: Network Security Intern
+    start: "2026-10-23"
+    end: "2026-11-27"
+    # tags: [cyber]  # uncomment to show only on cyber-targeted builds
+    highlights:
+      - id: sepl-net-admin
+        text: >-
+          Completed a network security internship focused on network
+          administration fundamentals, core networking concepts, and enterprise
+          network management.
+      - id: sepl-proxy
+        text: >-
+          Trained in proxy server administration and underlying proxying
+          concepts, including request routing, access control, and traffic
+          filtering.
+
   - id: ey-cyber
     organization: Ernst & Young LLP (EY)
     location: Toronto, ON
@@ -194,18 +266,17 @@ experience:
       - id: ey-engagements
         text: >-
           Supported cybersecurity engagements for government, public utility,
-          and commercial real estate clients, including OT governance and
+          and commercial real estate clients, focusing on OT governance and
           Privileged Access Management (PAM).
       - id: ey-pm
         text: >-
-          Supported project management by tracking deadlines and deliverables,
-          scheduling meetings, maintaining project documentation, and preparing
-          client presentations.
+          Managed engagement deliverables, schedules, project documentation,
+          and client-facing status decks across workstreams.
         tags: [consulting]
       - id: ey-pam-research
         text: >-
-          Researched Privileged Access Management (PAM) principles and prepared
-          and delivered technical presentations on PAM to clients.
+          Researched Privileged Access Management (PAM) architectures and
+          delivered technical briefings on PAM controls to client stakeholders.
         tags: [cyber, consulting]
 
 # ---------------------------------------------------------------------------
