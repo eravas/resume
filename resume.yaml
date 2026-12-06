@@ -56,6 +56,7 @@ skills:
       - C (ISO C11)
       - C++
       - Python
+      - Java
       - { name: VHDL, tags: [hardware, embedded] }
       - { name: QML, tags: [software] }
       - { name: Bash, tags: [software, embedded] }
