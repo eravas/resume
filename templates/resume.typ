@@ -168,6 +168,7 @@
       )
     }
   }
+}
 
 // ---- page count metadata (queried by tools/build.py to warn if > 1 page) -------
 #context [#metadata(counter(page).final().first()) <page-count>]
