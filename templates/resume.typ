@@ -1,4 +1,4 @@
-// Traditional one-page résumé, laid out like the Word version.
+// Traditional résumé, laid out like the Word version.
 // Reads the resolver's output; all selection, ordering and date
 // formatting already happened there.
 //
@@ -21,7 +21,21 @@
 #let sep = " | "
 
 #set document(title: basics.name + " — Résumé", author: basics.name)
-#set page(paper: "us-letter", margin: (x: 0.68in, top: 0.5in, bottom: 0.5in))
+#set page(
+  paper: "us-letter",
+  margin: (x: 0.68in, top: 0.5in, bottom: 0.5in),
+  footer-descent: 40%,
+  footer: context {
+    let total = counter(page).final().first()
+    if total > 1 {
+      let current = counter(page).get().first()
+      align(
+        right,
+        text(size: 8.5pt, fill: muted, basics.name + sep + "Page " + str(current) + " of " + str(total)),
+      )
+    }
+  },
+)
 #set text(font: body-font, size: 10pt, fill: body-ink, lang: "en")
 #set par(leading: 0.42em, spacing: 0.42em, justify: false)
 
@@ -154,12 +168,6 @@
       )
     }
   }
-}
 
-// ---- guard: a résumé is one page ----------------------------------------------
-#context {
-  let pages = counter(page).final().first()
-  if pages > 1 {
-    panic("résumé runs to " + str(pages) + " pages; trim the profile or the content")
-  }
-}
+// ---- page count metadata (queried by tools/build.py to warn if > 1 page) -------
+#context [#metadata(counter(page).final().first()) <page-count>]
