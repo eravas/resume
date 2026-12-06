@@ -78,6 +78,18 @@ def skill_columns(groups: list[dict]) -> list[list[dict]]:
     return cols
 
 
+def pdf_page_count(typst: str, base_args: list[str], template: Path) -> int | None:
+    cmd = [typst, "query", *base_args, str(template), "<page-count>", "--field", "value", "--one"]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        return None
+    try:
+        pages = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        return None
+    return pages if isinstance(pages, int) else None
+
+
 def build_pdf(profile: str, out_dir: Path, warn) -> Path:
     # The public PDF is deployed, so it never sees private.yaml.
     # Tailored PDFs (written to out/) get it merged in.
@@ -86,7 +98,7 @@ def build_pdf(profile: str, out_dir: Path, warn) -> Path:
     use_private = private.exists() and not public
     data = resolve(ROOT / "resume.yaml", private if use_private else None,
                    ROOT / "resume.schema.json", profile, "pdf", warn)
-                
+
     if public and any(c.get("kind") == "phone" for c in data["basics"]["contact"]):
         raise ResolveError(["the public PDF would contain a phone number; "
                             "exclude it in the 'public' profile"])
@@ -102,20 +114,24 @@ def build_pdf(profile: str, out_dir: Path, warn) -> Path:
     typst = shutil.which("typst")
     if typst is None:
         raise ResolveError(["typst not found on PATH (https://github.com/typst/typst#installation)"])
-    cmd = [typst, "compile", "--root", str(ROOT),
-           "--input", f"data=/{data_file.relative_to(ROOT).as_posix()}"]
+    base_args = ["--root", str(ROOT),
+                 "--input", f"data=/{data_file.relative_to(ROOT).as_posix()}"]
     fonts = ROOT / "fonts"
     if fonts.is_dir():
-        cmd += ["--font-path", str(fonts)]
-    cmd += [str(ROOT / "templates" / "resume.typ"), str(out)]
+        base_args += ["--font-path", str(fonts)]
+    template = ROOT / "templates" / "resume.typ"
+    cmd = [typst, "compile", *base_args, str(template), str(out)]
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.stderr.strip():
         print(result.stderr.strip(), file=sys.stderr)
     if result.returncode != 0:
         raise ResolveError([f"typst failed (exit {result.returncode})"])
+
+    pages = pdf_page_count(typst, base_args, template)
+    if pages is not None and pages > 1:
+        warn(f"résumé ({profile}) is {pages} pages (exceeds 1 page)")
     print(f"wrote {out}", file=sys.stderr)
     return out
-
 
 def build_web(profile: str, out_dir: Path, pdf_url: str | None, warn) -> None:
     # The web page is always public: build it from resume.yaml alone.
