@@ -112,8 +112,7 @@ projects:
     name: Tome
     summary: >-
       Open-source dual-screen handheld e-reader and music player: custom
-      hardware (Tome) and zero-heap bare-metal C11 firmware (Tavernkeep) for
-      the RP2354B.
+      hardware and zero-heap C11 firmware built around the RP2350/2354.
     role: Solo — hardware & firmware
     start: "2025-12"
     end: present
@@ -128,8 +127,7 @@ projects:
         text: >-
           Designing custom hardware around an RP2354B (ARM Cortex-M33) driving
           two 5.76" e-paper panels as a book spread and an outward-facing Memory
-          LCD; revision F transitions to a 4-layer KiCad PCB with external PSRAM
-          and tool-free, swappable encoder modules.
+          LCD; planning a 4-layer PCB with external PSRAM and rotary encoder input.
         tags: [hardware]
       - id: tome-sd
         text: >-
@@ -146,10 +144,10 @@ projects:
         tags: [embedded, firmware]
       - id: tome-bartap
         text: >-
-          Architected Bartap, a zero-allocation ISO C11 pull-based EPUB parser
-          combining a custom ZIP reader, dual-mode DEFLATE inflater, and lenient
+          Architected a zero-allocation ISO C11 pull-based EPUB parser
+          combining a ZIP reader, dual-mode DEFLATE inflater, and lenient
           XML tokenizer that emits containers, style shifts, paragraphs, and
-          images as a unified record stream.
+          images as a unified record stream for a layout engine to consume.
         tags: [software, embedded, firmware]
 
   - id: av-capstone
