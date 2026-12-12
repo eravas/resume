@@ -176,8 +176,8 @@ projects:
       - id: lock-lead
         text: >-
           Led a team building a distributed NFC access-control system across
-          multiple Raspberry Pi nodes, owning task breakdown and hardware-to-
-          software integration.
+          multiple Raspberry Pi nodes, owning task breakdown and hardware-software
+          integration.
         tags: [leadership]
       - id: lock-controller
         text: >-
