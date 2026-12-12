@@ -193,23 +193,6 @@ projects:
           Configured Firebase messaging to synchronize access requests and
           authorization decisions between distributed Raspberry Pi readers.
 
-  - id: snow-rover
-    name: Autonomous Snow-Clearing Rover
-    role: Team Member
-    start: "2023-09"
-    end: "2023-12"
-    tags: [robotics, embedded]
-    highlights:
-      - id: rover-obstacles
-        text: >-
-          Implemented Python obstacle detection and avoidance routines fusing
-          infrared and ultrasonic distance sensors for autonomous operation.
-      - id: rover-nav
-        text: >-
-          Developed closed-loop navigation logic using rotary encoder feedback
-          to sweep a bounded area while routing around obstacles and clearing
-          targets.
-
 experience:
   - id: solutions-enterprise-netsec
     organization: Solutions Enterprise Private Limited
