@@ -137,17 +137,15 @@ projects:
         tags: [embedded, firmware]
       - id: tome-storage
         text: >-
-          Built a block-device storage controller that arbitrates SD card
-          ownership between FatFs (exFAT) and TinyUSB, letting the device
-          switch cleanly between standalone reading and USB Mass Storage mode
-          with zero disk-cache files.
+          Built a block-device storage controller that arbitrates the SD card between
+          FatFs (exFAT) and TinyUSB, switching cleanly between standalone reading and
+          USB Mass Storage mode.
         tags: [embedded, firmware]
       - id: tome-bartap
         text: >-
-          Architected a zero-allocation ISO C11 pull-based EPUB parser
-          combining a ZIP reader, dual-mode DEFLATE inflater, and lenient
-          XML tokenizer that emits containers, style shifts, paragraphs, and
-          images as a unified record stream for a layout engine to consume.
+          Architected a zero-allocation C11 pull-based EPUB parser (custom ZIP
+          reader, DEFLATE inflater, lenient XML tokenizer) that emits all content as
+          one unified record stream.
         tags: [software, embedded, firmware]
 
   - id: av-capstone
@@ -188,8 +186,8 @@ projects:
           real time.
       - id: lock-firebase
         text: >-
-          Configured Firebase messaging to synchronize access requests and
-          authorization decisions between distributed Raspberry Pi readers.
+          Configured Firebase messaging to sync access requests and decisions between
+          Raspberry Pi readers.
 
 experience:
   - id: solutions-enterprise-netsec
@@ -202,7 +200,7 @@ experience:
     highlights:
       - id: sepl-net-admin
         text: >-
-          Completed a network security internship focused on network
+          Network security internship focused on network
           administration fundamentals, core networking concepts, and enterprise
           network management.
 
