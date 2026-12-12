@@ -152,29 +152,6 @@ projects:
           images as a unified record stream.
         tags: [software, embedded, firmware]
 
-  - id: wayland-shell
-    name: Custom Qt6/QML Wayland Desktop Shell
-    summary: >-
-      Modular Linux desktop shell built with Quickshell (Qt6/QML) on Arch Linux
-      with externalized system services for compositor portability.
-    role: Solo
-    start: "2026-12"
-    end: present
-    tags: [software]
-    draft: false
-    highlights:
-      - id: shell-arch
-        text: >-
-          Built a custom Qt6/QML desktop shell on Quickshell, decoupling UI
-          chrome from external system utilities (pcmanfm-qt, lxqt-policykit,
-          swaync, and a Waybar fallback) to keep components lightweight and
-          independently replaceable.
-      - id: shell-compositor
-        text: >-
-          Isolated compositor-specific IPC and status hooks to support
-          migrating cleanly across Wayland compositors (Hyprland to MangoWM)
-          while maintaining consistent Qt6 theming across desktop apps.
-
   - id: av-capstone
     name: Autonomous Vehicle Capstone Project
     role: Team Member
@@ -240,18 +217,13 @@ experience:
     title: Network Security Intern
     terms:
       - { start: "2026-10-23", end: "2026-11-27" }
-    # tags: [cyber]  # uncomment to show only on cyber-targeted builds
+    tags: [cyber]  # uncomment to show only on cyber-targeted builds
     highlights:
       - id: sepl-net-admin
         text: >-
           Completed a network security internship focused on network
           administration fundamentals, core networking concepts, and enterprise
           network management.
-      - id: sepl-proxy
-        text: >-
-          Trained in proxy server administration and underlying proxying
-          concepts, including request routing, access control, and traffic
-          filtering.
 
   - id: ey-cyber
     organization: Ernst & Young LLP (EY)
